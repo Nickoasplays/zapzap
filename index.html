@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZapZap Web - Escolha a Versão</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: #0b141a; color: #e9edef; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
+
+    .hub-card { background: #111b21; border: 1px solid #2a3942; border-radius: 16px; width: 100%; max-width: 480px; padding: 30px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+    .logo { font-size: 42px; margin-bottom: 10px; }
+    h1 { color: #00a884; font-size: 24px; margin-bottom: 8px; }
+    
+    .notice-box { background: #202c33; border-left: 4px solid #00a884; padding: 14px; border-radius: 8px; text-align: left; margin: 20px 0; font-size: 14px; color: #d1d7db; line-height: 1.4; }
+    .notice-box strong { color: #00a884; }
+
+    .versions-list { display: flex; flex-direction: column; gap: 14px; }
+    
+    .version-option { background: #202c33; border: 2px solid #2a3942; border-radius: 12px; padding: 16px; text-decoration: none; color: white; display: flex; justify-content: space-between; align-items: center; transition: all 0.2s ease; cursor: pointer; }
+    .version-option:hover { border-color: #00a884; background: #222d34; transform: translateY(-2px); }
+    
+    .version-option.recommended { border-color: #00a884; background: rgba(0, 168, 132, 0.1); }
+    .version-option.recommended:hover { background: rgba(0, 168, 132, 0.2); }
+
+    .v-info { text-align: left; }
+    .v-title { font-size: 16px; font-weight: bold; display: flex; align-items: center; gap: 8px; }
+    .v-tag { background: #00a884; color: white; font-size: 10px; padding: 2px 6px; border-radius: 10px; font-weight: bold; text-transform: uppercase; }
+    .v-date { font-size: 12px; color: #8696a0; margin-top: 4px; display: block; }
+    .v-arrow { color: #8696a0; font-size: 18px; }
+  </style>
+</head>
+<body>
+
+  <div class="hub-card">
+    <div class="logo">💬</div>
+    <h1>ZapZap Web</h1>
+    <p style="color: #8696a0; font-size: 14px;">Central de Acesso</p>
+
+    <!-- Aviso sobre a nova versão -->
+    <div class="notice-box">
+      🚀 <strong>Uma nova versão foi lançada!</strong><br>
+      Você ainda pode utilizar a versão antiga, mas recomendamos fortemente entrar na nova versão para aproveitar as melhorias e correções.
+    </div>
+
+    <!-- Lista de Versões -->
+    <div class="versions-list">
+      
+      <!-- Opção Nova (1.0beta) - Link do Render -->
+      <a href="https://zapzap-rework.onrender.com/" class="version-option recommended">
+        <div class="v-info">
+          <div class="v-title">
+            1.0beta <span class="v-tag">Recomendado</span>
+          </div>
+          <span class="v-date">Lançamento: 2026.7</span>
+        </div>
+        <div class="v-arrow">➔</div>
+      </a>
+
+      <!-- Opção Antiga (1.0alpha) - Arquivo do mesmo repositório -->
+      <a href="alpha.html" class="version-option">
+        <div class="v-info">
+          <div class="v-title">1.0alpha</div>
+          <span class="v-date">Lançamento: 2025.11 (Legado)</span>
+        </div>
+        <div class="v-arrow">➔</div>
+      </a>
+
+    </div>
+  </div>
+
+</body>
+</html>
