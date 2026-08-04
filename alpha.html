@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<!-- Created with https://studio.penguinmod.com/PenguinMod-Packager/ -->
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <!-- We only include this to explicitly loosen the CSP of various packager environments. It does not provide any security. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src * 'self' 'unsafe-inline' 'unsafe-eval' data: blob:">
+  <title>Global Whatsapp!(1)</title>
+  <style>
+    body {
+      color: #ffffff;
+      font-family: sans-serif;
+      overflow: hidden;
+      margin: 0;
+      padding: 0;
+    }
+    :root, body.is-fullscreen {
+      background-color: #000000;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    h1 {
+      font-weight: normal;
+    }
+    a {
+      color: inherit;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    #app, #loading, #error, #launch {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: default;
+      user-select: none;
+      -webkit-user-select: none;
+      background-color: #000000;
+    }
+    #launch {
+      background-color: rgba(0, 0, 0, 0.7);
+      cursor: pointer;
+    }
+    
+    #loading {
+      
+    }
+    .progress-bar-outer {
+      border: 1px solid currentColor;
+      height: 10px;
+      width: 200px;
+      max-width: 200px;
+    }
+    .progress-bar-inner {
+      height: 100%;
+      width: 0;
+      background-color: currentColor;
+    }
+    .loading-text, noscript {
+      font-weight: normal;
+      font-size: 36px;
+      margin: 0 0 16px;
+    }
+    .loading-image {
+      margin: 0 0 16px;
+    }
+    #error-message, #error-stack {
+      font-family: monospace;
+      max-width: 600px;
+      white-space: pre-wrap;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    #error-stack {
+      text-align: left;
+      max-height: 200px;
+      overflow: auto;
+    }
+    
+    
+    .sc-canvas {
+      cursor: auto;
+    }
+    .sc-monitor-root[data-opcode^="data_"] .sc-monitor-value-color {
+      background-color: #ff8c1a;
+    }
+    .sc-monitor-row-value-outer {
+      background-color: #fc662c;
+    }
+    .sc-monitor-row-value-editing .sc-monitor-row-value-outer {
+      background-color: #e25b27;
+    }
+    
+  </style>
+  <meta name="theme-color" content="#000000">
+  
+</head>
+<body>
+  <div id="app"></div>
+
+  
+
+  <div id="loading" class="screen">
+    <noscript>Enable JavaScript</noscript>
+    
+    
+    <div class="progress-bar-outer"><div class="progress-bar-inner" id="loading-inner"></div></div>
+  </div>
+
+  <div id="error" class="screen" hidden>
+    <h1>Error</h1>
+    <details>
+      <summary id="error-message"></summary>
+      <p id="error-stack"></p>
+    </details>
+  </div>
+
+  <script>/*!
+Parts of this script are from the PenguinMod Packager <https://studio.penguinmod.com/PenguinMod-Packager/>, licensed as follows:
+Copyright (C) 2021-2022 Thomas Weber
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+Parts of this script are from Scratch <https://scratch.mit.edu/>, licensed as follows:
+Copyright (c) 2016, Massachusetts Institute of Technology
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+*/
+
+!function(A){function e(e){for(var t,i,r=e[0],o=e[1],s=0,B=[];s<r.length;s++)i=r[s],Object.prototype.hasOwnProperty.call(n,i)&&n[i]&&B.push(n[i][0]),n[i]=0;for(t in o)Object.prototype.hasOwnProperty.call(o,t)&&(A[t]=o[t]);for(a&&a(e);B.length;)B.shift()()}var t={},n={0:0};function i(e){if(t[e])return t[e].exports;var n=t[e]={i:e,l:!1,exports:{}};return A[e].call(n.exports,n,n.exports,i),n.l=!0,n.exports}i.e=function(A){var e=[],t=n[A];if(0!==t)if(t)e.push(t[2]);else{var r=new Promise((function(e,i){t=n[A]=[e,i]}));e.push(t[2]=r);var o,s=document.createElement("script");s.charset="utf-8",s.timeout=120,i.nc&&s.setAttribute("nonce",i.nc),s.src=function(A){return i.p+"scaffolding/"+({1:"vendors~iframe-extension-worker"}[A]||A)+".js"}(A);var a=new Error;o=function(e){s.onerror=s.onload=null,clearTimeout(B);var t=n[A];if(0!==t){if(t){var i=e&&("load"===e.type?"missing":e.type),r=e&&e.target&&e.target.src;a.message="Loading chunk "+A+" failed.\n("+i+": "+r+")",a.name="ChunkLoadError",a.type=i,a.request=r,t[1](a)}n[A]=void 0}};var B=setTimeout((function(){o({type:"timeout",target:s})}),12e4);s.onerror=s.onload=o,document.head.appendChild(s)}return Promise.all(e)},i.m=A,i.c=t,i.d=function(A,e,t){i.o(A,e)||Object.defineProperty(A,e,{enumerable:!0,get:t})},i.r=function(A){"undefined"!=typeof Symbol&&Symbol.toStringTag&&Object.defineProperty(A,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(A,"__esModule",{value:!0})},i.t=function(A,e){if(1&e&&(A=i(A)),8&e)return A;if(4&e&&"object"==typeof A&&A&&A.__esModule)return A;var t=Object.create(null);if(i.r(t),Object.defineProperty(t,"default",{enumerable:!0,value:A}),2&e&&"string"!=typeof A)for(var n in A)i.d(t,n,function(e){return A[e]}.bind(null,n));return t},i.n=function(A){var e=A&&A.__esModule?function(){return A.default}:function(){return A};return i.d(e,"a",e),e},i.o=function(A,e){return Object.prototype.hasOwnProperty.call(A,e)},i.p="",i.oe=function(A){throw console.error(A),A};var r=window.webpackJsonp=window.webpackJsonp||[],o=r.push.bind(r);r.push=e,r=r.slice();for(var s=0;s<r.length;s++)e(r[s]);var a=o;i(i.s=502)}([function(A,e,t){"use strict";t.r(e),t.d(e,"ACESFilmicToneMapping",(function(){return eA})),t.d(e,"AddEquation",(function(){return F})),t.d(e,"AddOperation",(function(){return Z})),t.d(e,"AdditiveAnimationBlendMode",(function(){return ye})),t.d(e,"AdditiveBlending",(function(){return M})),t.d(e,"AlphaFormat",(function(){return RA})),t.d(e,"AlwaysCompare",(function(){return Qt})),t.d(e,"AlwaysDepth",(function(){return J})),t.d(e,"AlwaysStencilFunc",(function(){return rt})),t.d(e,"AmbientLight",(function(){return YE})),t.d(e,"AmbientLightProbe",(function(){return LE})),t.d(e,"AnimationAction",(function(){return lQ})),t.d(e,"AnimationClip",(function(){return Zg})),t.d(e,"AnimationLoader",(function(){return rE})),t.d(e,"AnimationMixer",(function(){return wQ})),t.d(e,"AnimationObjectGroup",(function(){return uQ})),t.d(e,"AnimationUtils",(function(){return Hg})),t.d(e,"ArcCurve",(function(){return $B})),t.d(e,"ArrayCamera",(function(){return pa})),t.d(e,"ArrowHelper",(function(){return su})),t.d(e,"Audio",(function(){return eQ})),t.d(e,"AudioAnalyser",(function(){return sQ})),t.d(e,"AudioContext",(function(){return jE})),t.d(e,"AudioListener",(function(){return AQ})),t.d(e,"AudioLoader",(function(){return JE})),t.d(e,"AxesHelper",(function(){return au})),t.d(e,"BackSide",(function(){return l})),t.d(e,"BasicDepthPacking",(function(){return be})),t.d(e,"BasicShadowMap",(function(){return c})),t.d(e,"Bone",(function(){return uB})),t.d(e,"BooleanKeyframeTrack",(function(){return Lg})),t.d(e,"Box2",(function(){return UQ})),t.d(e,"Box3",(function(){return Fn})),t.d(e,"Box3Helper",(function(){return tu})),t.d(e,"BoxBufferGeometry",(function(){return cu})),t.d(e,"BoxGeometry",(function(){return Sr})),t.d(e,"BoxHelper",(function(){return eu})),t.d(e,"BufferAttribute",(function(){return _i})),t.d(e,"BufferGeometry",(function(){return lr})),t.d(e,"BufferGeometryLoader",(function(){return RE})),t.d(e,"ByteType",(function(){return mA})),t.d(e,"Cache",(function(){return qg})),t.d(e,"Camera",(function(){return Jr})),t.d(e,"CameraHelper",(function(){return qQ})),t.d(e,"CanvasTexture",(function(){return ZB})),t.d(e,"CapsuleBufferGeometry",(function(){return gu})),t.d(e,"CapsuleGeometry",(function(){return Mc})),t.d(e,"CatmullRomCurve3",(function(){return rc})),t.d(e,"CineonToneMapping",(function(){return AA})),t.d(e,"CircleBufferGeometry",(function(){return Eu})),t.d(e,"CircleGeometry",(function(){return dc})),t.d(e,"ClampToEdgeWrapping",(function(){return cA})),t.d(e,"Clock",(function(){return KE})),t.d(e,"Color",(function(){return Ji})),t.d(e,"ColorKeyframeTrack",(function(){return Pg})),t.d(e,"ColorManagement",(func…
